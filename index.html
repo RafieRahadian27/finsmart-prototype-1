@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FinSmart – Smart City Malang</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #1D9E75; --teal-dark: #085041; --teal-light: #E1F5EE; --teal-mid: #5DCAA5;
+    --blue: #185FA5; --blue-light: #E6F1FB; --blue-mid: #378ADD;
+    --amber: #BA7517; --amber-light: #FAEEDA; --amber-mid: #EF9F27;
+    --text: #1a1a2e; --text-2: #4a5568; --text-3: #718096;
+    --bg: #f7f9fc; --surface: #ffffff; --border: rgba(0,0,0,0.08);
+    --shadow: 0 2px 12px rgba(0,0,0,0.06);
+    --shadow-hover: 0 8px 30px rgba(29,158,117,0.15);
+    --radius: 12px; --radius-lg: 18px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── NAVBAR ── */
+  .navbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-brand {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 20px; font-weight: 700; color: var(--teal-dark);
+    text-decoration: none;
+  }
+  .nav-logo {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--teal), #0F6E56);
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-weight: 800; font-size: 14px;
+  }
+  .nav-links { display: flex; align-items: center; gap: 4px; }
+  .nav-links a {
+    padding: 8px 16px; border-radius: 8px;
+    font-size: 14px; font-weight: 500; color: var(--text-2);
+    text-decoration: none; cursor: pointer; transition: all 0.2s;
+    border: none; background: none;
+  }
+  .nav-links a:hover, .nav-links a.active {
+    background: var(--teal-light); color: var(--teal-dark);
+  }
+  .nav-cta {
+    background: var(--teal) !important; color: #fff !important;
+    border-radius: 8px !important; padding: 8px 20px !important;
+  }
+  .nav-cta:hover { background: var(--teal-dark) !important; }
+
+  /* ── PAGES ── */
+  .page { display: none; padding-top: 64px; min-height: 100vh; }
+  .page.active { display: block; }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(160deg, #0a2a1e 0%, #0F6E56 50%, #1D9E75 100%);
+    padding: 80px 40px 100px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -50%; right: -10%;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: rgba(93,202,165,0.1);
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: -20%; left: 5%;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: rgba(93,202,165,0.06);
+  }
+  .hero-content { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.12); color: #9FE1CB;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 100px; padding: 6px 16px;
+    font-size: 13px; font-weight: 500; margin-bottom: 28px;
+  }
+  .hero-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: #5DCAA5; }
+  .hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(36px, 5vw, 62px);
+    font-weight: 700; line-height: 1.15; color: #fff;
+    margin-bottom: 20px; max-width: 700px;
+  }
+  .hero h1 span { color: #5DCAA5; }
+  .hero p {
+    font-size: 18px; color: rgba(255,255,255,0.75);
+    max-width: 520px; line-height: 1.7; margin-bottom: 40px;
+  }
+  .hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    background: #fff; color: var(--teal-dark);
+    padding: 14px 28px; border-radius: 10px;
+    font-size: 15px; font-weight: 600; border: none; cursor: pointer;
+    transition: all 0.2s; text-decoration: none; display: inline-block;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+  .btn-outline {
+    background: transparent; color: #fff;
+    border: 1.5px solid rgba(255,255,255,0.4);
+    padding: 14px 28px; border-radius: 10px;
+    font-size: 15px; font-weight: 500; cursor: pointer;
+    transition: all 0.2s; text-decoration: none; display: inline-block;
+  }
+  .btn-outline:hover { background: rgba(255,255,255,0.1); }
+
+  /* Stats strip */
+  .stats-strip {
+    background: var(--surface); border-bottom: 1px solid var(--border);
+  }
+  .stats-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    padding: 32px 40px; gap: 24px;
+  }
+  .stat-item { text-align: center; }
+  .stat-value {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 32px; font-weight: 700; color: var(--teal); line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-label { font-size: 13px; color: var(--text-3); font-weight: 500; }
+
+  /* Section */
+  .section { padding: 80px 40px; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+  .section-header { text-align: center; margin-bottom: 56px; }
+  .section-tag {
+    display: inline-block; background: var(--teal-light);
+    color: var(--teal-dark); border-radius: 100px;
+    padding: 6px 16px; font-size: 13px; font-weight: 600;
+    margin-bottom: 16px;
+  }
+  .section-header h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(28px, 3.5vw, 40px); font-weight: 700;
+    color: var(--text); line-height: 1.25; margin-bottom: 16px;
+  }
+  .section-header p { font-size: 17px; color: var(--text-2); max-width: 520px; margin: 0 auto; line-height: 1.7; }
+  .alt-bg { background: #f0f8f5; }
+
+  /* ── ALUR KERJA (8 steps) ── */
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+  .step-card {
+    background: var(--surface); border-radius: var(--radius-lg);
+    border: 1px solid var(--border); padding: 28px 24px;
+    position: relative; transition: all 0.25s;
+  }
+  .step-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); border-color: var(--teal-mid); }
+  .step-num {
+    width: 40px; height: 40px; border-radius: 10px;
+    background: var(--teal-light); color: var(--teal-dark);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700; font-size: 16px; margin-bottom: 16px;
+  }
+  .step-card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 10px; line-height: 1.4; }
+  .step-card p { font-size: 13px; color: var(--text-2); line-height: 1.6; }
+  .step-connector {
+    position: absolute; right: -12px; top: 50%;
+    transform: translateY(-50%);
+    width: 24px; height: 2px; background: var(--teal-mid);
+    z-index: 1;
+  }
+  .step-connector::after {
+    content: ''; position: absolute; right: -5px; top: -4px;
+    width: 0; height: 0;
+    border-left: 8px solid var(--teal-mid);
+    border-top: 5px solid transparent;
+    border-bottom: 5px solid transparent;
+  }
+
+  /* ── FITUR CARDS ── */
+  .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .feature-card {
+    background: var(--surface); border-radius: var(--radius-lg);
+    border: 1px solid var(--border); padding: 32px 28px;
+    transition: all 0.25s;
+  }
+  .feature-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); border-color: var(--teal-mid); }
+  .feature-icon {
+    width: 52px; height: 52px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; margin-bottom: 20px;
+  }
+  .feature-icon.teal { background: var(--teal-light); }
+  .feature-icon.blue { background: var(--blue-light); }
+  .feature-icon.amber { background: var(--amber-light); }
+  .feature-card h3 { font-size: 17px; font-weight: 600; color: var(--text); margin-bottom: 10px; }
+  .feature-card p { font-size: 14px; color: var(--text-2); line-height: 1.7; }
+
+  /* ── DASHBOARD PAGE ── */
+  .dashboard-header {
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    padding: 24px 40px;
+  }
+  .dashboard-header-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .db-title { font-size: 22px; font-weight: 700; font-family: 'Space Grotesk', sans-serif; }
+  .db-subtitle { font-size: 14px; color: var(--text-2); margin-top: 4px; }
+  .btn-green {
+    background: var(--teal); color: #fff;
+    padding: 10px 22px; border-radius: 8px;
+    font-size: 14px; font-weight: 600; border: none; cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-green:hover { background: var(--teal-dark); }
+  .db-body { max-width: 1200px; margin: 32px auto; padding: 0 40px; }
+
+  .metrics-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 32px; }
+  .metric-card {
+    background: var(--surface); border-radius: var(--radius);
+    border: 1px solid var(--border); padding: 24px 20px;
+  }
+  .metric-label { font-size: 13px; color: var(--text-3); font-weight: 500; margin-bottom: 8px; }
+  .metric-value {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 28px; font-weight: 700; color: var(--text); line-height: 1;
+  }
+  .metric-change { font-size: 12px; margin-top: 6px; font-weight: 500; }
+  .up { color: var(--teal); } .down { color: #E24B4A; }
+
+  .charts-row { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; margin-bottom: 32px; }
+  .chart-card {
+    background: var(--surface); border-radius: var(--radius-lg);
+    border: 1px solid var(--border); padding: 28px;
+  }
+  .chart-card h4 { font-size: 15px; font-weight: 600; margin-bottom: 20px; color: var(--text); }
+
+  /* Bar chart */
+  .bar-chart { display: flex; align-items: flex-end; gap: 12px; height: 160px; }
+  .bar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
+  .bar { width: 100%; border-radius: 6px 6px 0 0; transition: all 0.3s; cursor: pointer; }
+  .bar:hover { opacity: 0.8; }
+  .bar-label { font-size: 11px; color: var(--text-3); }
+
+  /* Donut */
+  .donut-wrap { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+  .donut-svg { width: 140px; height: 140px; }
+  .donut-legend { width: 100%; }
+  .legend-item { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 13px; color: var(--text-2); }
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .legend-val { margin-left: auto; font-weight: 600; color: var(--text); }
+
+  /* Table */
+  .table-card {
+    background: var(--surface); border-radius: var(--radius-lg);
+    border: 1px solid var(--border); overflow: hidden;
+  }
+  .table-card-header { padding: 20px 24px 0; display: flex; justify-content: space-between; align-items: center; }
+  .table-card h4 { font-size: 15px; font-weight: 600; color: var(--text); }
+  .search-input {
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 14px; font-size: 13px; font-family: inherit;
+    color: var(--text); background: var(--bg); outline: none; width: 200px;
+  }
+  table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+  thead th {
+    text-align: left; font-size: 12px; font-weight: 600;
+    color: var(--text-3); text-transform: uppercase; letter-spacing: 0.06em;
+    padding: 10px 24px; background: var(--bg); border-bottom: 1px solid var(--border);
+  }
+  tbody td { padding: 14px 24px; font-size: 14px; color: var(--text-2); border-bottom: 1px solid var(--border); }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover td { background: var(--teal-light); }
+  .badge {
+    display: inline-block; border-radius: 100px;
+    padding: 4px 12px; font-size: 12px; font-weight: 600;
+  }
+  .badge-green { background: var(--teal-light); color: var(--teal-dark); }
+  .badge-blue { background: var(--blue-light); color: var(--blue); }
+  .badge-amber { background: var(--amber-light); color: var(--amber); }
+  .badge-red { background: #FCEBEB; color: #A32D2D; }
+
+  /* ── SIMULASI KREDIT PAGE ── */
+  .sim-layout { max-width: 1200px; margin: 0 auto; padding: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+  .sim-card {
+    background: var(--surface); border-radius: var(--radius-lg);
+    border: 1px solid var(--border); padding: 36px;
+  }
+  .sim-card h2 { font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; margin-bottom: 8px; }
+  .sim-card .sub { font-size: 14px; color: var(--text-2); margin-bottom: 32px; line-height: 1.6; }
+  .form-group { margin-bottom: 22px; }
+  .form-label { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 8px; display: block; }
+  .form-input, .form-select {
+    width: 100%; border: 1.5px solid var(--border); border-radius: 10px;
+    padding: 12px 16px; font-size: 14px; font-family: inherit;
+    color: var(--text); background: var(--surface); outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-input:focus, .form-select:focus { border-color: var(--teal); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .calc-btn {
+    width: 100%; background: var(--teal); color: #fff;
+    border: none; border-radius: 10px; padding: 16px;
+    font-size: 16px; font-weight: 600; font-family: inherit;
+    cursor: pointer; transition: all 0.2s; margin-top: 8px;
+  }
+  .calc-btn:hover { background: var(--teal-dark); transform: translateY(-1px); }
+
+  /* Score result */
+  .result-panel {
+    background: var(--surface); border-radius: var(--radius-lg);
+    border: 1px solid var(--border); padding: 36px;
+  }
+  .score-ring-wrap { display: flex; justify-content: center; margin: 24px 0; }
+  .score-label { text-align: center; font-size: 13px; color: var(--text-2); margin-bottom: 8px; }
+  .score-category {
+    display: inline-block; border-radius: 100px;
+    padding: 8px 24px; font-size: 15px; font-weight: 700;
+    margin: 0 auto; display: block; width: fit-content; text-align: center;
+  }
+  .cat-sangat-layak { background: var(--teal-light); color: var(--teal-dark); }
+  .cat-layak { background: var(--blue-light); color: var(--blue); }
+  .cat-cukup { background: var(--amber-light); color: var(--amber); }
+  .cat-tidak { background: #FCEBEB; color: #A32D2D; }
+
+  .indicators { margin: 28px 0; }
+  .indicator { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .ind-label { font-size: 13px; color: var(--text-2); width: 140px; flex-shrink: 0; }
+  .ind-bar-wrap { flex: 1; background: var(--bg); border-radius: 100px; height: 8px; overflow: hidden; }
+  .ind-bar { height: 100%; border-radius: 100px; transition: width 0.8s ease; }
+  .ind-pct { font-size: 12px; font-weight: 600; color: var(--text); width: 36px; text-align: right; }
+
+  .recommend-box {
+    background: var(--teal-light); border-radius: var(--radius);
+    padding: 20px 24px;
+  }
+  .recommend-box h4 { font-size: 15px; font-weight: 600; color: var(--teal-dark); margin-bottom: 8px; }
+  .recommend-box p { font-size: 13px; color: var(--teal-dark); line-height: 1.6; opacity: 0.8; }
+  .hidden-result { display: none; }
+
+  /* ── PETA SEBARAN PAGE ── */
+  .peta-layout { max-width: 1200px; margin: 0 auto; padding: 40px; }
+  .peta-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 28px; }
+  .map-placeholder {
+    background: linear-gradient(135deg, #e8f5f0, #c8e8dc);
+    border-radius: var(--radius-lg); border: 1px solid var(--border);
+    min-height: 480px; display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .map-svg { width: 100%; height: 480px; }
+  .map-info-panel { display: flex; flex-direction: column; gap: 20px; }
+  .kecamatan-list { background: var(--surface); border-radius: var(--radius-lg); border: 1px solid var(--border); overflow: hidden; }
+  .kec-header { padding: 18px 20px; border-bottom: 1px solid var(--border); font-size: 15px; font-weight: 600; }
+  .kec-item { padding: 14px 20px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: background 0.15s; }
+  .kec-item:last-child { border-bottom: none; }
+  .kec-item:hover { background: var(--teal-light); }
+  .kec-name { font-size: 14px; font-weight: 500; color: var(--text); }
+  .kec-count { font-size: 13px; color: var(--text-2); }
+  .peta-summary { background: var(--surface); border-radius: var(--radius-lg); border: 1px solid var(--border); padding: 24px; }
+  .peta-summary h4 { font-size: 15px; font-weight: 600; margin-bottom: 16px; }
+
+  /* Footer */
+  footer {
+    background: #0a2a1e; color: rgba(255,255,255,0.6);
+    padding: 40px; text-align: center; font-size: 14px;
+  }
+  footer strong { color: #5DCAA5; }
+
+  /* Responsive minimal */
+  @media (max-width: 900px) {
+    .steps-grid { grid-template-columns: repeat(2, 1fr); }
+    .features-grid { grid-template-columns: repeat(2, 1fr); }
+    .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+    .charts-row { grid-template-columns: 1fr; }
+    .sim-layout { grid-template-columns: 1fr; }
+    .peta-grid { grid-template-columns: 1fr; }
+    .stats-inner { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a class="nav-brand" href="#" onclick="switchPage('beranda')">
+    <div class="nav-logo">FS</div>
+    FinSmart
+  </a>
+  <div class="nav-links">
+    <a id="nav-beranda" class="active" onclick="switchPage('beranda')">Beranda</a>
+    <a id="nav-dashboard" onclick="switchPage('dashboard')">Dashboard Analitik</a>
+    <a id="nav-peta" onclick="switchPage('peta')">Peta Sebaran</a>
+    <a id="nav-simulasi" onclick="switchPage('simulasi')">Simulasi Kredit</a>
+    <a class="nav-cta" onclick="switchPage('simulasi')">Mulai Sekarang</a>
+  </div>
+</nav>
+
+<!-- ══ PAGE: BERANDA ══ -->
+<div id="page-beranda" class="page active">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <div class="hero-badge-dot"></div>
+        SDG 11 · Smart City Malang · FinTech Platform
+      </div>
+      <h1>Revolusi <span>Credit Scoring</span><br>Berbasis QRIS untuk UMKM</h1>
+      <p>FinSmart menganalisis data transaksi QRIS secara real-time untuk menghasilkan penilaian kredit alternatif yang objektif, inklusif, dan akurat bagi 48.000+ UMKM di Kota Malang.</p>
+      <div class="hero-buttons">
+        <a class="btn-primary" onclick="switchPage('simulasi')">Simulasi Kredit Sekarang</a>
+        <a class="btn-outline" onclick="switchPage('dashboard')">Lihat Dashboard →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Strip -->
+  <div class="stats-strip">
+    <div class="stats-inner">
+      <div class="stat-item">
+        <div class="stat-value">48.000+</div>
+        <div class="stat-label">UMKM Terdaftar di Kota Malang</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value">93,16%</div>
+        <div class="stat-label">Merchant UMKM Gunakan QRIS</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value">Rp579 T</div>
+        <div class="stat-label">Nilai Transaksi QRIS 2025</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value">4 Tier</div>
+        <div class="stat-label">Klasifikasi Kelayakan Kredit</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Alur Kerja -->
+  <section class="section">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-tag">Cara Kerja Sistem</div>
+        <h2>8 Langkah Proses FinSmart</h2>
+        <p>Dari akses website hingga pencairan dana, FinSmart memandu UMKM melewati proses analisis kredit yang transparan dan berbasis data.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <h3>Buka Website FinSmart</h3>
+          <p>Pengguna mengakses website melalui browser di laptop atau smartphone kapan saja.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <h3>Tampilan Beranda</h3>
+          <p>Pengguna diarahkan ke homepage dengan navigasi fitur utama: simulasi kredit, dashboard, dan informasi layanan.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <h3>Input Data UMKM</h3>
+          <p>Pilih "Simulasi Kredit Baru" lalu isi formulir identitas usaha dan data transaksi QRIS (omset, volume, frekuensi).</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">04</div>
+          <h3>Hitung Skor Sekarang</h3>
+          <p>Klik tombol "Hitung Skor Sekarang" — sistem langsung memvalidasi data dan memulai pemrosesan otomatis.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">05</div>
+          <h3>Pengolahan Big Data</h3>
+          <p>Sistem menganalisis pola arus kas, stabilitas pendapatan, tren pertumbuhan, dan volume transaksi QRIS.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">06</div>
+          <h3>Analisis & Detail</h3>
+          <p>Hasil analisis ditampilkan dalam dashboard. Klik "Lihat Detail" untuk laporan komprehensif per indikator.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">07</div>
+          <h3>Klasifikasi Kelayakan</h3>
+          <p>Sistem mengkategorikan UMKM: <strong>Sangat Layak</strong>, Layak, Cukup Layak, atau Tidak Layak untuk pendanaan.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">08</div>
+          <h3>Rekomendasi & Monitoring</h3>
+          <p>Notifikasi persetujuan dikirim, proses pencairan oleh lembaga keuangan, lalu monitoring berkala oleh sistem.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fitur Unggulan -->
+  <section class="section alt-bg">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-tag">Fitur Unggulan</div>
+        <h2>Satu Platform, Tiga Pengguna Utama</h2>
+        <p>FinSmart dirancang untuk memenuhi kebutuhan UMKM, lembaga keuangan, dan pemerintah daerah dalam satu ekosistem terintegrasi.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon teal">📊</div>
+          <h3>Alternative Credit Scoring</h3>
+          <p>Penilaian kredit berbasis data transaksi QRIS yang objektif dan real-time. Menggantikan dokumen keuangan konvensional dengan analisis Big Data 5 indikator utama.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon blue">🗺️</div>
+          <h3>Dashboard Pemerintah Daerah</h3>
+          <p>Pemantauan aktivitas ekonomi UMKM secara real-time berdasarkan wilayah, sektor usaha, dan volume transaksi. Mendukung kebijakan berbasis data Smart Economy.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon amber">🏦</div>
+          <h3>Integrasi Lembaga Keuangan</h3>
+          <p>API terintegrasi dengan bank dan lembaga pembiayaan. Data profil risiko UMKM yang akurat membantu mempercepat proses analisis dan persetujuan kredit.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon teal">🔐</div>
+          <h3>Keamanan Data Berlapis</h3>
+          <p>Enkripsi end-to-end, autentikasi berlapis, monitoring keamanan 24/7, dan kepatuhan penuh terhadap UU Perlindungan Data Pribadi (UU PDP).</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon blue">⚡</div>
+          <h3>Analisis Real-Time</h3>
+          <p>Teknologi cloud computing dan Big Data Analytics menghasilkan skor kredit dalam hitungan detik. Data selalu terbarui otomatis melalui API QRIS.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon amber">📋</div>
+          <h3>Prosedur KYC Terintegrasi</h3>
+          <p>Verifikasi identitas dan data usaha yang mulus melalui integrasi dengan penyedia QRIS, lembaga keuangan, dan sistem informasi pemerintah.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Target Pengguna -->
+  <section class="section">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-tag">Target Pengguna</div>
+        <h2>Untuk Siapa FinSmart?</h2>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(3,1fr); gap: 28px;">
+        <div style="background: var(--teal-light); border-radius: var(--radius-lg); padding: 36px 28px; text-align: center;">
+          <div style="font-size: 48px; margin-bottom: 20px;">🏪</div>
+          <h3 style="font-size: 18px; font-weight: 700; color: var(--teal-dark); margin-bottom: 12px;">Pelaku UMKM</h3>
+          <p style="font-size: 14px; color: #085041; line-height: 1.7; opacity: 0.85;">UMKM pengguna QRIS yang belum memiliki akses pembiayaan formal. FinSmart menjadi jembatan menuju lembaga keuangan dengan data transaksi sebagai bukti kelayakan.</p>
+        </div>
+        <div style="background: var(--blue-light); border-radius: var(--radius-lg); padding: 36px 28px; text-align: center;">
+          <div style="font-size: 48px; margin-bottom: 20px;">🏛️</div>
+          <h3 style="font-size: 18px; font-weight: 700; color: var(--blue); margin-bottom: 12px;">Pemerintah Daerah</h3>
+          <p style="font-size: 14px; color: var(--blue); line-height: 1.7; opacity: 0.85;">Akses dashboard analitik untuk memantau ekonomi UMKM real-time berdasarkan wilayah dan sektor. Mendukung pengambilan kebijakan berbasis data untuk Smart Economy.</p>
+        </div>
+        <div style="background: var(--amber-light); border-radius: var(--radius-lg); padding: 36px 28px; text-align: center;">
+          <div style="font-size: 48px; margin-bottom: 20px;">🏦</div>
+          <h3 style="font-size: 18px; font-weight: 700; color: var(--amber); margin-bottom: 12px;">Lembaga Keuangan</h3>
+          <p style="font-size: 14px; color: var(--amber); line-height: 1.7; opacity: 0.85;">Bank dan lembaga pembiayaan menggunakan credit scoring FinSmart untuk menilai profil risiko UMKM lebih cepat, akurat, dan efisien berbasis data transaksi riil.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <strong>FinSmart</strong> · Smart City Malang · Platform FinTech Credit Scoring berbasis Big Data QRIS<br>
+    <span style="font-size: 12px; margin-top: 8px; display: block;">Mendukung SDG 11 · Inklusivitas Keuangan UMKM · Kota Malang, Jawa Timur</span>
+  </footer>
+</div>
+
+<!-- ══ PAGE: DASHBOARD ══ -->
+<div id="page-dashboard" class="page">
+  <div class="dashboard-header">
+    <div class="dashboard-header-inner">
+      <div>
+        <div class="db-title">Dashboard Analitik Ekonomi UMKM</div>
+        <div class="db-subtitle">Kota Malang · Data diperbarui: Real-time via API QRIS · April 2025</div>
+      </div>
+      <div style="display:flex; gap:12px; align-items:center;">
+        <select class="form-select" style="width:160px; padding:10px 14px;">
+          <option>Semua Kecamatan</option>
+          <option>Klojen</option>
+          <option>Lowokwaru</option>
+          <option>Blimbing</option>
+          <option>Kedungkandang</option>
+          <option>Sukun</option>
+        </select>
+        <button class="btn-green" onclick="switchPage('simulasi')">+ Simulasi Baru</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="db-body">
+    <!-- Metrics -->
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-label">Total UMKM Teranalisis</div>
+        <div class="metric-value">12.847</div>
+        <div class="metric-change up">↑ 8,3% dari bulan lalu</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Total Volume Transaksi</div>
+        <div class="metric-value">Rp47,2 M</div>
+        <div class="metric-change up">↑ 12,1% dari bulan lalu</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">UMKM Sangat Layak</div>
+        <div class="metric-value">3.412</div>
+        <div class="metric-change up">↑ 5,6% dari bulan lalu</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Rata-rata Skor Kredit</div>
+        <div class="metric-value">71,4</div>
+        <div class="metric-change up">↑ 2,3 poin dari bulan lalu</div>
+      </div>
+    </div>
+
+    <!-- Charts -->
+    <div class="charts-row">
+      <div class="chart-card">
+        <h4>Volume Transaksi QRIS per Sektor (Rp Juta)</h4>
+        <div class="bar-chart">
+          <div class="bar-wrap">
+            <div class="bar" style="height:82%; background:var(--teal);"></div>
+            <div class="bar-label">Kuliner</div>
+          </div>
+          <div class="bar-wrap">
+            <div class="bar" style="height:65%; background:var(--teal-mid);"></div>
+            <div class="bar-label">Ritel</div>
+          </div>
+          <div class="bar-wrap">
+            <div class="bar" style="height:48%; background:var(--blue-mid);"></div>
+            <div class="bar-label">Jasa</div>
+          </div>
+          <div class="bar-wrap">
+            <div class="bar" style="height:55%; background:var(--amber-mid);"></div>
+            <div class="bar-label">Fashion</div>
+          </div>
+          <div class="bar-wrap">
+            <div class="bar" style="height:36%; background:var(--teal-mid);"></div>
+            <div class="bar-label">Hiburan</div>
+          </div>
+          <div class="bar-wrap">
+            <div class="bar" style="height:29%; background:#B5D4F4);"></div>
+            <div class="bar-label">Lainnya</div>
+          </div>
+        </div>
+      </div>
+      <div class="chart-card">
+        <h4>Distribusi Kelayakan Kredit</h4>
+        <div class="donut-wrap">
+          <svg class="donut-svg" viewBox="0 0 140 140">
+            <circle cx="70" cy="70" r="52" fill="none" stroke="#E1F5EE" stroke-width="24"/>
+            <circle cx="70" cy="70" r="52" fill="none" stroke="#1D9E75" stroke-width="24"
+              stroke-dasharray="136 190" stroke-dashoffset="0" transform="rotate(-90 70 70)"/>
+            <circle cx="70" cy="70" r="52" fill="none" stroke="#378ADD" stroke-width="24"
+              stroke-dasharray="88 238" stroke-dashoffset="-136" transform="rotate(-90 70 70)"/>
+            <circle cx="70" cy="70" r="52" fill="none" stroke="#EF9F27" stroke-width="24"
+              stroke-dasharray="52 274" stroke-dashoffset="-224" transform="rotate(-90 70 70)"/>
+            <circle cx="70" cy="70" r="52" fill="none" stroke="#F09595" stroke-width="24"
+              stroke-dasharray="50 276" stroke-dashoffset="-276" transform="rotate(-90 70 70)"/>
+            <text x="70" y="65" text-anchor="middle" font-size="20" font-weight="700" fill="#1D9E75">71,4</text>
+            <text x="70" y="82" text-anchor="middle" font-size="10" fill="#718096">Avg Score</text>
+          </svg>
+          <div class="donut-legend">
+            <div class="legend-item"><div class="legend-dot" style="background:#1D9E75"></div>Sangat Layak<span class="legend-val">26,5%</span></div>
+            <div class="legend-item"><div class="legend-dot" style="background:#378ADD"></div>Layak<span class="legend-val">34,2%</span></div>
+            <div class="legend-item"><div class="legend-dot" style="background:#EF9F27"></div>Cukup Layak<span class="legend-val">20,3%</span></div>
+            <div class="legend-item"><div class="legend-dot" style="background:#F09595"></div>Tidak Layak<span class="legend-val">19,0%</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div class="table-card">
+      <div class="table-card-header">
+        <h4>Data UMKM Terkini</h4>
+        <input class="search-input" type="text" placeholder="Cari nama usaha...">
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Nama Usaha</th>
+            <th>Kecamatan</th>
+            <th>Sektor</th>
+            <th>Omset/Bln</th>
+            <th>Vol. Transaksi</th>
+            <th>Skor</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong style="color:var(--text)">Warung Mbak Sari</strong></td>
+            <td>Lowokwaru</td>
+            <td>Kuliner</td>
+            <td>Rp 18.500.000</td>
+            <td>342 transaksi</td>
+            <td><strong>87</strong></td>
+            <td><span class="badge badge-green">Sangat Layak</span></td>
+          </tr>
+          <tr>
+            <td><strong style="color:var(--text)">Toko Baju Aneka</strong></td>
+            <td>Klojen</td>
+            <td>Fashion</td>
+            <td>Rp 12.200.000</td>
+            <td>218 transaksi</td>
+            <td><strong>74</strong></td>
+            <td><span class="badge badge-blue">Layak</span></td>
+          </tr>
+          <tr>
+            <td><strong style="color:var(--text)">Service HP Budi</strong></td>
+            <td>Blimbing</td>
+            <td>Jasa</td>
+            <td>Rp 8.700.000</td>
+            <td>156 transaksi</td>
+            <td><strong>68</strong></td>
+            <td><span class="badge badge-blue">Layak</span></td>
+          </tr>
+          <tr>
+            <td><strong style="color:var(--text)">Tahu Tempe Pak Joko</strong></td>
+            <td>Sukun</td>
+            <td>Kuliner</td>
+            <td>Rp 5.400.000</td>
+            <td>89 transaksi</td>
+            <td><strong>54</strong></td>
+            <td><span class="badge badge-amber">Cukup Layak</span></td>
+          </tr>
+          <tr>
+            <td><strong style="color:var(--text)">Angkringan Mas Kris</strong></td>
+            <td>Kedungkandang</td>
+            <td>Kuliner</td>
+            <td>Rp 3.100.000</td>
+            <td>47 transaksi</td>
+            <td><strong>38</strong></td>
+            <td><span class="badge badge-red">Tidak Layak</span></td>
+          </tr>
+          <tr>
+            <td><strong style="color:var(--text)">Laundry Express</strong></td>
+            <td>Lowokwaru</td>
+            <td>Jasa</td>
+            <td>Rp 14.800.000</td>
+            <td>287 transaksi</td>
+            <td><strong>81</strong></td>
+            <td><span class="badge badge-green">Sangat Layak</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PAGE: PETA SEBARAN ══ -->
+<div id="page-peta" class="page">
+  <div class="dashboard-header">
+    <div class="dashboard-header-inner">
+      <div>
+        <div class="db-title">Peta Sebaran UMKM</div>
+        <div class="db-subtitle">Distribusi UMKM berdasarkan kecamatan dan kelayakan kredit · Kota Malang</div>
+      </div>
+    </div>
+  </div>
+  <div class="peta-layout">
+    <div class="peta-grid">
+      <div class="map-placeholder">
+        <svg class="map-svg" viewBox="0 0 500 480" xmlns="http://www.w3.org/2000/svg">
+          <rect width="500" height="480" fill="#e8f5f0"/>
+
+          <!-- Klojen (Center) -->
+          <polygon points="220,180 280,175 295,215 285,255 245,268 210,255 195,215" fill="#1D9E75" opacity="0.85" stroke="white" stroke-width="2"/>
+          <text x="245" y="225" text-anchor="middle" fill="white" font-size="11" font-weight="600">Klojen</text>
+          <text x="245" y="240" text-anchor="middle" fill="white" font-size="10">3.842 UMKM</text>
+
+          <!-- Lowokwaru (North) -->
+          <polygon points="180,80 300,75 320,140 295,175 220,180 195,145 160,120" fill="#1D9E75" opacity="0.7" stroke="white" stroke-width="2"/>
+          <text x="240" y="130" text-anchor="middle" fill="white" font-size="11" font-weight="600">Lowokwaru</text>
+          <text x="240" y="145" text-anchor="middle" fill="white" font-size="10">3.120 UMKM</text>
+
+          <!-- Blimbing (East) -->
+          <polygon points="295,215 370,200 390,240 375,295 330,310 285,295 285,255" fill="#378ADD" opacity="0.75" stroke="white" stroke-width="2"/>
+          <text x="335" y="258" text-anchor="middle" fill="white" font-size="11" font-weight="600">Blimbing</text>
+          <text x="335" y="273" text-anchor="middle" fill="white" font-size="10">2.680 UMKM</text>
+
+          <!-- Sukun (West) -->
+          <polygon points="110,200 195,215 210,255 195,310 150,340 90,320 80,275 100,230" fill="#EF9F27" opacity="0.7" stroke="white" stroke-width="2"/>
+          <text x="148" y="278" text-anchor="middle" fill="white" font-size="11" font-weight="600">Sukun</text>
+          <text x="148" y="293" text-anchor="middle" fill="white" font-size="10">1.930 UMKM</text>
+
+          <!-- Kedungkandang (South-East) -->
+          <polygon points="245,268 285,255 330,310 320,380 270,405 210,390 205,340 230,310" fill="#E24B4A" opacity="0.65" stroke="white" stroke-width="2"/>
+          <text x="265" y="350" text-anchor="middle" fill="white" font-size="11" font-weight="600">Kedungkandang</text>
+          <text x="265" y="365" text-anchor="middle" fill="white" font-size="10">1.275 UMKM</text>
+
+          <!-- Legend -->
+          <rect x="20" y="380" width="130" height="90" rx="8" fill="rgba(255,255,255,0.92)"/>
+          <text x="30" y="400" font-size="11" font-weight="600" fill="#1a1a2e">Kepadatan UMKM</text>
+          <rect x="30" y="408" width="16" height="10" rx="2" fill="#1D9E75"/>
+          <text x="52" y="418" font-size="10" fill="#4a5568">Tinggi (&gt;3.000)</text>
+          <rect x="30" y="424" width="16" height="10" rx="2" fill="#378ADD"/>
+          <text x="52" y="434" font-size="10" fill="#4a5568">Sedang (2-3k)</text>
+          <rect x="30" y="440" width="16" height="10" rx="2" fill="#EF9F27"/>
+          <text x="52" y="450" font-size="10" fill="#4a5568">Menengah (1-2k)</text>
+          <rect x="30" y="456" width="16" height="10" rx="2" fill="#E24B4A"/>
+          <text x="52" y="466" font-size="10" fill="#4a5568">Berkembang (&lt;1k)</text>
+        </svg>
+      </div>
+      <div class="map-info-panel">
+        <div class="kecamatan-list">
+          <div class="kec-header">Rincian per Kecamatan</div>
+          <div class="kec-item">
+            <div>
+              <div class="kec-name">Klojen</div>
+              <div class="kec-count">3.842 UMKM · Avg skor 78</div>
+            </div>
+            <span class="badge badge-green">Terbaik</span>
+          </div>
+          <div class="kec-item">
+            <div>
+              <div class="kec-name">Lowokwaru</div>
+              <div class="kec-count">3.120 UMKM · Avg skor 74</div>
+            </div>
+            <span class="badge badge-green">Sangat Baik</span>
+          </div>
+          <div class="kec-item">
+            <div>
+              <div class="kec-name">Blimbing</div>
+              <div class="kec-count">2.680 UMKM · Avg skor 69</div>
+            </div>
+            <span class="badge badge-blue">Baik</span>
+          </div>
+          <div class="kec-item">
+            <div>
+              <div class="kec-name">Sukun</div>
+              <div class="kec-count">1.930 UMKM · Avg skor 62</div>
+            </div>
+            <span class="badge badge-amber">Sedang</span>
+          </div>
+          <div class="kec-item">
+            <div>
+              <div class="kec-name">Kedungkandang</div>
+              <div class="kec-count">1.275 UMKM · Avg skor 51</div>
+            </div>
+            <span class="badge badge-red">Perlu Perhatian</span>
+          </div>
+        </div>
+        <div class="peta-summary">
+          <h4>Ringkasan Wilayah</h4>
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <div>
+              <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+                <span style="font-size:13px; color:var(--text-2)">Sangat Layak</span>
+                <span style="font-size:13px; font-weight:600">26,5%</span>
+              </div>
+              <div style="background:var(--bg); border-radius:100px; height:8px;"><div style="width:26.5%; height:100%; background:var(--teal); border-radius:100px;"></div></div>
+            </div>
+            <div>
+              <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+                <span style="font-size:13px; color:var(--text-2)">Layak</span>
+                <span style="font-size:13px; font-weight:600">34,2%</span>
+              </div>
+              <div style="background:var(--bg); border-radius:100px; height:8px;"><div style="width:34.2%; height:100%; background:var(--blue-mid); border-radius:100px;"></div></div>
+            </div>
+            <div>
+              <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+                <span style="font-size:13px; color:var(--text-2)">Cukup Layak</span>
+                <span style="font-size:13px; font-weight:600">20,3%</span>
+              </div>
+              <div style="background:var(--bg); border-radius:100px; height:8px;"><div style="width:20.3%; height:100%; background:var(--amber-mid); border-radius:100px;"></div></div>
+            </div>
+            <div>
+              <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+                <span style="font-size:13px; color:var(--text-2)">Tidak Layak</span>
+                <span style="font-size:13px; font-weight:600">19,0%</span>
+              </div>
+              <div style="background:var(--bg); border-radius:100px; height:8px;"><div style="width:19%; height:100%; background:#F09595; border-radius:100px;"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PAGE: SIMULASI KREDIT ══ -->
+<div id="page-simulasi" class="page">
+  <div class="dashboard-header">
+    <div class="dashboard-header-inner">
+      <div>
+        <div class="db-title">Simulasi Kredit UMKM</div>
+        <div class="db-subtitle">Masukkan data usaha Anda untuk mendapatkan penilaian kelayakan kredit berbasis QRIS</div>
+      </div>
+    </div>
+  </div>
+  <div class="sim-layout">
+    <!-- Form -->
+    <div class="sim-card">
+      <h2>Input Data UMKM</h2>
+      <p class="sub">Isi formulir di bawah ini dengan data usaha dan transaksi QRIS Anda. Semua data terenkripsi dan aman.</p>
+
+      <div style="font-size: 13px; font-weight: 600; color: var(--teal-dark); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--border);">
+        Identitas Usaha
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Nama Usaha</label>
+          <input class="form-input" type="text" placeholder="Cth: Warung Mbak Sari" id="inp-nama">
+        </div>
+        <div class="form-group">
+          <label class="form-label">NIK Pemilik</label>
+          <input class="form-input" type="text" placeholder="16 digit NIK" maxlength="16" id="inp-nik">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Kecamatan</label>
+          <select class="form-select" id="inp-kec">
+            <option value="">Pilih Kecamatan</option>
+            <option>Klojen</option>
+            <option>Lowokwaru</option>
+            <option>Blimbing</option>
+            <option>Sukun</option>
+            <option>Kedungkandang</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Sektor Usaha</label>
+          <select class="form-select" id="inp-sektor">
+            <option value="">Pilih Sektor</option>
+            <option>Kuliner / Makanan</option>
+            <option>Ritel / Perdagangan</option>
+            <option>Jasa</option>
+            <option>Fashion</option>
+            <option>Hiburan</option>
+            <option>Lainnya</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="font-size: 13px; font-weight: 600; color: var(--teal-dark); text-transform: uppercase; letter-spacing: 0.06em; margin: 24px 0 20px; padding-bottom: 12px; border-bottom: 1px solid var(--border);">
+        Data Transaksi QRIS (3 Bulan Terakhir)
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Omset per Bulan (Rp)</label>
+        <input class="form-input" type="number" placeholder="Contoh: 15000000" id="inp-omset">
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Jumlah Transaksi/Bulan</label>
+          <input class="form-input" type="number" placeholder="Cth: 250" id="inp-trx">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Lama Usaha (Tahun)</label>
+          <input class="form-input" type="number" placeholder="Cth: 3" id="inp-lama">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Rekening Bank</label>
+          <select class="form-select" id="inp-bank">
+            <option value="">Pilih Bank</option>
+            <option>BRI</option>
+            <option>BNI</option>
+            <option>Mandiri</option>
+            <option>BCA</option>
+            <option>Bank Jatim</option>
+            <option>BSI</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Riwayat Pinjaman</label>
+          <select class="form-select" id="inp-riwayat">
+            <option value="">Pilih</option>
+            <option>Tidak ada riwayat</option>
+            <option>Pernah, lunas tepat waktu</option>
+            <option>Pernah, ada keterlambatan</option>
+            <option>Masih berjalan, lancar</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="calc-btn" onclick="hitungSkor()">Hitung Skor Sekarang</button>
+    </div>
+
+    <!-- Result -->
+    <div class="result-panel">
+      <h2 style="font-family:'Space Grotesk',sans-serif; font-size:22px; font-weight:700; margin-bottom:8px;">Hasil Analisis Kredit</h2>
+      <p style="font-size:14px; color:var(--text-2); margin-bottom:24px; line-height:1.6;">Isi formulir dan klik "Hitung Skor" untuk melihat hasil penilaian kelayakan kredit UMKM Anda.</p>
+
+      <!-- Placeholder state -->
+      <div id="result-placeholder" style="display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:360px; gap:16px;">
+        <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+          <circle cx="40" cy="40" r="36" stroke="#E1F5EE" stroke-width="8"/>
+          <circle cx="40" cy="40" r="36" stroke="#1D9E75" stroke-width="8" stroke-dasharray="60 166" stroke-dashoffset="0" stroke-linecap="round" opacity="0.3"/>
+          <text x="40" y="46" text-anchor="middle" font-size="22" font-weight="700" fill="#1D9E75">?</text>
+        </svg>
+        <p style="font-size:15px; color:var(--text-3); text-align:center; max-width:220px; line-height:1.6;">Hasil analisis akan muncul di sini setelah Anda mengisi data UMKM</p>
+      </div>
+
+      <!-- Result state (hidden until calculation) -->
+      <div id="result-content" class="hidden-result">
+        <div class="score-label">Skor Kredit FinSmart</div>
+        <div class="score-ring-wrap">
+          <svg width="160" height="160" viewBox="0 0 160 160">
+            <circle cx="80" cy="80" r="64" fill="none" stroke="#E1F5EE" stroke-width="14"/>
+            <circle cx="80" cy="80" r="64" fill="none" stroke="#1D9E75" stroke-width="14"
+              stroke-dasharray="402" stroke-dashoffset="402"
+              stroke-linecap="round" transform="rotate(-90 80 80)"
+              id="score-arc"/>
+            <text x="80" y="74" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="38" font-weight="700" fill="#1D9E75" id="score-display">0</text>
+            <text x="80" y="96" text-anchor="middle" font-size="13" fill="#718096">/ 100</text>
+          </svg>
+        </div>
+        <div style="text-align:center; margin-bottom:24px;">
+          <span class="score-category" id="score-category">Sangat Layak</span>
+        </div>
+
+        <!-- Indikator -->
+        <div class="indicators" id="indicators-section">
+          <div style="font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 16px;">Detail 5 Indikator</div>
+          <div class="indicator">
+            <div class="ind-label">Stabilitas Pendapatan</div>
+            <div class="ind-bar-wrap"><div class="ind-bar" id="ind1" style="width:0%; background:var(--teal);"></div></div>
+            <div class="ind-pct" id="ind1-v">0%</div>
+          </div>
+          <div class="indicator">
+            <div class="ind-label">Volume Transaksi</div>
+            <div class="ind-bar-wrap"><div class="ind-bar" id="ind2" style="width:0%; background:var(--blue-mid);"></div></div>
+            <div class="ind-pct" id="ind2-v">0%</div>
+          </div>
+          <div class="indicator">
+            <div class="ind-label">Pola Pertumbuhan</div>
+            <div class="ind-bar-wrap"><div class="ind-bar" id="ind3" style="width:0%; background:var(--teal-mid);"></div></div>
+            <div class="ind-pct" id="ind3-v">0%</div>
+          </div>
+          <div class="indicator">
+            <div class="ind-label">Profil Risiko Wilayah</div>
+            <div class="ind-bar-wrap"><div class="ind-bar" id="ind4" style="width:0%; background:var(--amber-mid);"></div></div>
+            <div class="ind-pct" id="ind4-v">0%</div>
+          </div>
+          <div class="indicator">
+            <div class="ind-label">Riwayat Kredit</div>
+            <div class="ind-bar-wrap"><div class="ind-bar" id="ind5" style="width:0%; background:var(--blue-mid);"></div></div>
+            <div class="ind-pct" id="ind5-v">0%</div>
+          </div>
+        </div>
+
+        <div class="recommend-box" id="recommend-box">
+          <h4>Rekomendasi Pendanaan</h4>
+          <p id="recommend-text">Berdasarkan analisis, UMKM ini direkomendasikan untuk pengajuan pembiayaan. Tim FinSmart akan menghubungi lembaga keuangan mitra.</p>
+        </div>
+
+        <button class="calc-btn" style="margin-top:16px; background:var(--blue);" onclick="lihatDetail()">Lihat Detail Lengkap →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function switchPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  const navEl = document.getElementById('nav-' + page);
+  if (navEl) navEl.classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function hitungSkor() {
+  const omset = parseFloat(document.getElementById('inp-omset').value) || 0;
+  const trx = parseFloat(document.getElementById('inp-trx').value) || 0;
+  const lama = parseFloat(document.getElementById('inp-lama').value) || 0;
+  const kec = document.getElementById('inp-kec').value;
+  const riwayat = document.getElementById('inp-riwayat').value;
+
+  // Scoring algorithm (simplified)
+  const ind1 = Math.min(100, Math.round((omset / 20000000) * 100));
+  const ind2 = Math.min(100, Math.round((trx / 400) * 100));
+  const ind3 = Math.min(100, Math.round((lama / 10) * 100));
+  const kecMap = {'Klojen':90,'Lowokwaru':82,'Blimbing':75,'Sukun':65,'Kedungkandang':55};
+  const ind4 = kecMap[kec] || 60;
+  const riwMap = {'Tidak ada riwayat':70,'Pernah, lunas tepat waktu':95,'Pernah, ada keterlambatan':45,'Masih berjalan, lancar':85};
+  const ind5 = riwMap[riwayat] || 60;
+
+  const score = Math.round((ind1*0.25 + ind2*0.25 + ind3*0.2 + ind4*0.15 + ind5*0.15));
+
+  // Show result
+  document.getElementById('result-placeholder').style.display = 'none';
+  document.getElementById('result-content').style.display = 'block';
+
+  // Animate score
+  let current = 0;
+  const target = score;
+  const arc = document.getElementById('score-arc');
+  const display = document.getElementById('score-display');
+  const totalDash = 402;
+
+  const timer = setInterval(() => {
+    current += 2;
+    if (current >= target) { current = target; clearInterval(timer); }
+    display.textContent = current;
+    const offset = totalDash - (totalDash * current / 100);
+    arc.setAttribute('stroke-dashoffset', offset);
+  }, 20);
+
+  // Animate bars
+  setTimeout(() => {
+    setBar('ind1', ind1);
+    setBar('ind2', ind2);
+    setBar('ind3', ind3);
+    setBar('ind4', ind4);
+    setBar('ind5', ind5);
+  }, 200);
+
+  // Category & color
+  const cat = document.getElementById('score-category');
+  const rec = document.getElementById('recommend-text');
+  const recBox = document.getElementById('recommend-box');
+  cat.className = 'score-category';
+
+  if (score >= 80) {
+    cat.classList.add('cat-sangat-layak');
+    cat.textContent = 'Sangat Layak';
+    rec.textContent = 'UMKM ini sangat direkomendasikan untuk pendanaan. Profil risiko rendah dengan arus kas yang stabil. Proses pengajuan akan diprioritaskan ke lembaga keuangan mitra.';
+    recBox.style.background = 'var(--teal-light)';
+  } else if (score >= 65) {
+    cat.classList.add('cat-layak');
+    cat.textContent = 'Layak';
+    rec.textContent = 'UMKM ini layak untuk mendapatkan pembiayaan. Disarankan untuk meningkatkan konsistensi transaksi QRIS agar skor dapat ditingkatkan.';
+    recBox.style.background = 'var(--blue-light)';
+  } else if (score >= 45) {
+    cat.classList.add('cat-cukup');
+    cat.textContent = 'Cukup Layak';
+    rec.textContent = 'UMKM memerlukan peningkatan volume transaksi dan stabilitas pendapatan. Pembiayaan dengan nilai terbatas dapat dipertimbangkan setelah evaluasi lebih lanjut.';
+    recBox.style.background = 'var(--amber-light)';
+  } else {
+    cat.classList.add('cat-tidak');
+    cat.textContent = 'Tidak Layak';
+    rec.textContent = 'Skor kredit saat ini belum memenuhi kriteria minimum. FinSmart merekomendasikan program pendampingan keuangan UMKM terlebih dahulu.';
+    recBox.style.background = '#FCEBEB';
+  }
+}
+
+function setBar(id, pct) {
+  const bar = document.getElementById(id);
+  const valEl = document.getElementById(id + '-v');
+  bar.style.width = Math.min(pct, 100) + '%';
+  valEl.textContent = Math.min(pct, 100) + '%';
+}
+
+function lihatDetail() {
+  switchPage('dashboard');
+}
+</script>
+</body>
+</html>
